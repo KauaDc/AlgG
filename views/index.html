@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caixeiro Viajante</title>
+  <style>
+    :root {
+      --azul: #3498db;
+      --azul-escuro: #2c3e50;
+      --cinza-claro: #f4f6f8;
+      --branco: #fff;
+      --sombra: 0 4px 15px rgba(0, 0, 0, 0.1);
+      --raio: 12px;
+      --transicao: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f4f6f8);
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--azul-escuro);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    form {
+      background: var(--branco);
+      padding: 25px 30px;
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      width: 100%;
+      max-width: 500px;
+      text-align: left;
+      transition: var(--transicao);
+    }
+
+    form:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 10px;
+      display: block;
+      color: #34495e;
+    }
+
+    #quantCidades {
+      color: var(--azul);
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-top: 5px;
+      font-size: 1rem;
+      transition: var(--transicao);
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--azul);
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+      outline: none;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 10px 5px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transicao);
+      color: white;
+    }
+
+    .btn-add {
+      background-color: #1abc9c;
+    }
+    .btn-add:hover {
+      background-color: #16a085;
+    }
+
+    .btn-run {
+      background-color: var(--azul);
+    }
+    .btn-run:hover {
+      background-color: #2471a3;
+    }
+
+    #rotaResposta {
+      margin-top: 25px;
+      padding: 20px;
+      background-color: var(--branco);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      max-width: 600px;
+      width: 100%;
+      animation: fadeIn 0.5s ease-in;
+      text-align: center;
+    }
+
+    #rotaResposta strong {
+      color: var(--azul);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estilo das sugestões */
+    .sugestoes-item {
+      padding: 8px;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+      transition: background 0.2s;
+    }
+
+    .sugestoes-item:hover {
+      background-color: #ecf0f1;
+    }
+
+    /* Loader animado */
+    #loader {
+      display: none;
+      margin-top: 30px;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 6px solid #e3f2fd;
+      border-top: 6px solid var(--azul);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loader-text {
+      color: var(--azul-escuro);
+      font-weight: 600;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🧬 Algoritmo Genético: Caixeiro Viajante</h1>
+
+  <form id="rotaForm">
+    <label for="cidades">Selecione as cidades:</label>
+    <p id="quantCidades">0 cidades adicionadas</p>
+    <div id="cidadesContainer"></div>
+
+    <div style="text-align: center;">
+      <button type="button" class="btn btn-add" onclick="adicionar()">Adicionar Cidade</button>
+      <button type="button" class="btn btn-run" onclick="encontrar()">Encontrar Melhor Rota</button>
+    </div>
+  </form>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <p class="loader-text">Calculando melhor rota... Aguarde</p>
+  </div>
+
+  <div id="rotaResposta"></div>
+
+  <script type="module">
+    let quantidadeCidades = 0;
+    let cidades = [];
+
+    async function fetchCidades() {
+      try {
+        let res = await fetch('http://localhost:3000/cidades');
+        cidades = await res.json();
+      } catch (err) {
+        console.error('Erro ao buscar cidades:', err);
+      }
+    }
+    fetchCidades();
+
+    window.adicionar = function () {
+      quantidadeCidades++;
+      document.getElementById('quantCidades').innerText = `${quantidadeCidades} cidade${quantidadeCidades > 1 ? 's' : ''} adicionada${quantidadeCidades > 1 ? 's' : ''}`;
+      criarInputCidade(quantidadeCidades);
+    }
+
+    function criarInputCidade(qtd) {
+      const container = document.getElementById('cidadesContainer');
+      const wrapper = document.createElement('div');
+      wrapper.style.position = 'relative';
+      wrapper.style.marginBottom = '15px';
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.id = 'cidadeInput' + (qtd - 1);
+      input.placeholder = 'Digite o nome da cidade';
+      input.autocomplete = 'off';
+
+      const sugestoes = document.createElement('div');
+      sugestoes.id = 'sugestoes' + (qtd - 1);
+      Object.assign(sugestoes.style, {
+        position: 'absolute',
+        top: '45px',
+        left: '0',
+        width: '100%',
+        background: '#fff',
+        border: '1px solid #ccc',
+        borderRadius: '8px',
+        zIndex: '10',
+        maxHeight: '150px',
+        overflowY: 'auto',
+        display: 'none'
+      });
+
+      input.addEventListener('input', () => {
+        const termo = input.value.toLowerCase();
+        sugestoes.innerHTML = '';
+        if (termo.length === 0) {
+          sugestoes.style.display = 'none';
+          return;
+        }
+        const filtradas = cidades.filter(c => c.Nome.toLowerCase().includes(termo));
+        filtradas.forEach(cidade => {
+          const item = document.createElement('div');
+          item.textContent = cidade.Nome;
+          item.classList.add('sugestoes-item');
+          item.addEventListener('click', () => {
+            input.value = cidade.Nome;
+            sugestoes.style.display = 'none';
+          });
+          sugestoes.appendChild(item);
+        });
+        sugestoes.style.display = filtradas.length ? 'block' : 'none';
+      });
+
+      wrapper.appendChild(input);
+      wrapper.appendChild(sugestoes);
+      container.appendChild(wrapper);
+    }
+
+    window.encontrar = async function () {
+      const selecionadas = [];
+      for (let i = 0; i < quantidadeCidades; i++) {
+        const input = document.getElementById('cidadeInput' + i);
+        const cidade = cidades.find(c => c.Nome === input.value);
+        if (cidade) selecionadas.push(cidade);
+      }
+
+      const loader = document.getElementById('loader');
+      const rotaDiv = document.getElementById('rotaResposta');
+      rotaDiv.innerHTML = '';
+      loader.style.display = 'block';
+
+      try {
+        const res = await fetch('http://localhost:3000/encontrar-rota', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(selecionadas)
+        });
+        const resposta = await res.json();
+
+        const rota = resposta.melhorRota;
+        const distancia = resposta.distancia;
+
+        loader.style.display = 'none';
+
+        rotaDiv.innerHTML = `
+          <p><strong>Melhor rota encontrada:</strong><br>${rota.join(' ➝ ')}</p>
+          <p><strong>Distância total:</strong> ${distancia.toFixed(2)} km</p>
+        `;
+      } catch (err) {
+        loader.style.display = 'none';
+        rotaDiv.innerText = 'Erro ao calcular rota. Verifique o servidor.';
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>

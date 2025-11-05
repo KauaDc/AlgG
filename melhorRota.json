@@ -1,0 +1,135 @@
+{
+  "SÃO LEOPOLDO-AUGUSTO PESTANA-NOVO HAMBURGO": {
+    "cidades": [
+      {
+        "GEOCODIGO_MUNICIPIO": "4318705",
+        "Nome": "SÃO LEOPOLDO",
+        "Long": -51.14623456157218,
+        "Lat": -29.765866542385105
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "4313409",
+        "Nome": "NOVO HAMBURGO",
+        "Long": -51.12860527763186,
+        "Lat": -29.686326025177205
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "4301503",
+        "Nome": "AUGUSTO PESTANA",
+        "Long": -53.98947008072257,
+        "Lat": -28.513351989114202
+      }
+    ],
+    "rota": [
+      0,
+      2,
+      1
+    ],
+    "distancia": 625.2894341514411
+  },
+  "SÃO LEOPOLDO-ALVORADA-CANOAS-CAXIAS-ESTÂNCIA VELHA-NOVO HAMBURGO": {
+    "cidades": [
+      {
+        "GEOCODIGO_MUNICIPIO": "4318705",
+        "Nome": "SÃO LEOPOLDO",
+        "Long": -51.14623456157218,
+        "Lat": -29.765866542385105
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "2103000",
+        "Nome": "CAXIAS",
+        "Long": -43.35853942851917,
+        "Lat": -4.861674990159571
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "4313409",
+        "Nome": "NOVO HAMBURGO",
+        "Long": -51.12860527763186,
+        "Lat": -29.686326025177205
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "4307609",
+        "Nome": "ESTÂNCIA VELHA",
+        "Long": -51.17429392498607,
+        "Lat": -29.650147967601306
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "4304606",
+        "Nome": "CANOAS",
+        "Long": -51.181029780687645,
+        "Lat": -29.918696706490604
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "1700707",
+        "Nome": "ALVORADA",
+        "Long": -49.12681140672999,
+        "Lat": -12.478815320822651
+      }
+    ],
+    "rota": [
+      0,
+      2,
+      1,
+      5,
+      3,
+      4
+    ],
+    "distancia": 5913.5626796214265
+  },
+  "SÃO LEOPOLDO-ALVORADA-CANOAS-CAXIAS-ESTEIO-ESTÂNCIA VELHA-NOVO HAMBURGO": {
+    "cidades": [
+      {
+        "GEOCODIGO_MUNICIPIO": "4318705",
+        "Nome": "SÃO LEOPOLDO",
+        "Long": -51.14623456157218,
+        "Lat": -29.765866542385105
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "2103000",
+        "Nome": "CAXIAS",
+        "Long": -43.35853942851917,
+        "Lat": -4.861674990159571
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "4313409",
+        "Nome": "NOVO HAMBURGO",
+        "Long": -51.12860527763186,
+        "Lat": -29.686326025177205
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "4307609",
+        "Nome": "ESTÂNCIA VELHA",
+        "Long": -51.17429392498607,
+        "Lat": -29.650147967601306
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "4304606",
+        "Nome": "CANOAS",
+        "Long": -51.181029780687645,
+        "Lat": -29.918696706490604
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "1700707",
+        "Nome": "ALVORADA",
+        "Long": -49.12681140672999,
+        "Lat": -12.478815320822651
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "4307708",
+        "Nome": "ESTEIO",
+        "Long": -51.143837339432,
+        "Lat": -29.85218629545805
+      }
+    ],
+    "rota": [
+      0,
+      2,
+      1,
+      5,
+      3,
+      4,
+      6
+    ],
+    "distancia": 5914.060655029804
+  }
+}
