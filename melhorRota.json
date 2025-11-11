@@ -131,5 +131,96 @@
       6
     ],
     "distancia": 5914.060655029804
+  },
+  "SÃO LEOPOLDO-NOVO HAMBURGO": {
+    "cidades": [
+      {
+        "GEOCODIGO_MUNICIPIO": "4318705",
+        "Nome": "SÃO LEOPOLDO",
+        "Long": -51.14623456157218,
+        "Lat": -29.765866542385105
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "4313409",
+        "Nome": "NOVO HAMBURGO",
+        "Long": -51.12860527763186,
+        "Lat": -29.686326025177205
+      }
+    ],
+    "rota": [
+      0,
+      1
+    ],
+    "distancia": 18.013675123512346
+  },
+  "ALTA FLORESTA D'OESTE-ARIQUEMES-CEREJEIRAS": {
+    "cidades": [
+      {
+        "GEOCODIGO_MUNICIPIO": "1100015",
+        "Nome": "ALTA FLORESTA D'OESTE",
+        "Long": -61.99982389629358,
+        "Lat": -11.935540304764553
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "1100023",
+        "Nome": "ARIQUEMES",
+        "Long": -63.03326927804835,
+        "Lat": -9.908462866567197
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "1100056",
+        "Nome": "CEREJEIRAS",
+        "Long": -60.818426164681455,
+        "Lat": -13.1950330320399
+      }
+    ],
+    "rota": [
+      0,
+      2,
+      1
+    ],
+    "distancia": 879.8385941623487
+  },
+  "ARIQUEMES-ALTA FLORESTA D'OESTE": {
+    "cidades": [
+      {
+        "GEOCODIGO_MUNICIPIO": "1100023",
+        "Nome": "ARIQUEMES",
+        "Long": -63.03326927804835,
+        "Lat": -9.908462866567197
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "1100015",
+        "Nome": "ALTA FLORESTA D'OESTE",
+        "Long": -61.99982389629358,
+        "Lat": -11.935540304764553
+      }
+    ],
+    "rota": [
+      0,
+      1
+    ],
+    "distancia": 504.1235371425767
+  },
+  "SANTA LUZIA D'OESTE-NOVO HORIZONTE DO OESTE": {
+    "cidades": [
+      {
+        "GEOCODIGO_MUNICIPIO": "1100296",
+        "Nome": "SANTA LUZIA D'OESTE",
+        "Long": -61.77330546305453,
+        "Lat": -11.908423332468951
+      },
+      {
+        "GEOCODIGO_MUNICIPIO": "1100502",
+        "Nome": "NOVO HORIZONTE DO OESTE",
+        "Long": -61.994387662760616,
+        "Lat": -11.7097429200152
+      }
+    ],
+    "rota": [
+      0,
+      1
+    ],
+    "distancia": 65.33271250490436
   }
 }
